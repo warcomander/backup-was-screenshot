@@ -25,6 +25,10 @@ def check_entry() -> None:
     assert "\n" not in ENTRY
     assert alert_words() == ["Backup", "Was", "Screenshot"]
     assert ENTRY.endswith("(of a healthy database)")
+    # The parenthetical is the verdict, kept brief: 45 chars total,
+    # well inside the 140-char gate, no trailing whitespace.
+    assert len(ENTRY) == 45
+    assert ENTRY == ENTRY.strip()
 
 
 def main() -> None:
